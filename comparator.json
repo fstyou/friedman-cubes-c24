@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["C24.friedman_c24", "C24.side_constraints"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

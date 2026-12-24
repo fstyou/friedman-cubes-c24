@@ -1,0 +1,72 @@
+version: "v0.4"
+
+project:
+  name: "Equal numbers of cubes of sides 2, 3 and 4 in a rectangular box"
+  description: >-
+    The least positive k for which k cubes of each side length 2, 3 and 4
+    tile a rectangular box is c(2,4) = 16. The optimal dimensions are
+    11 by 12 by 12 up to permutation.
+    For any positive common multiplicity, every box dimension is at least 11,
+    with equality forcing both other dimensions to be multiples of 3.
+    The proof derives axis alignment and integrality from arbitrary
+    Euclidean placements, then counts columns.
+  authors: [Fengshi Zhan]
+  responsible_maintainers: [Fengshi Zhan]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52C22, 05B45]
+
+sources:
+  - title: "Lower bound for c(2,4), optimal dimensions and sharp side bound"
+    type: original-proof
+    relationship: other
+  - title: "Math Magic, Problem of the Month, May 2005"
+    authors: [Erich Friedman]
+    id: "https://github.com/erich-friedman/erich-friedman.github.io/blob/ce609f6370310282e5367b6fe992d0fe146acd39/mathmagic/0505.html"
+    location: "https://erich-friedman.github.io/mathmagic/0505.html"
+    relationship: background
+    note: "The cube table gives 2 ≤ c(2,4) ≤ 16."
+  - title: "Filling a box with translates of two bricks"
+    type: paper
+    authors: [Mihail N. Kolountzakis]
+    id: "arXiv:math/0409381"
+    location: "https://arxiv.org/abs/math/0409381"
+    relationship: background
+    note: "Theorem 1 (Bower and Michael) allows unrestricted multiplicities."
+
+related_formalizations:
+  - id: "https://github.com/Cameron-Lyons/formal-math-lab/tree/1651633ef313674018085b99981d1bd808da56c7/combinatorics/seven-slabs"
+    relationship: other
+    note: "Seven Slabs proves alignment and discretization for a different tiling problem."
+  - id: "https://isa-afp.org/entries/Cube_Dissection.html"
+    relationship: other
+    note: "Surlykke formalizes Littlewood’s argument for cubes of pairwise distinct sizes."
+
+status:
+  scope: "The classification concerns only the optimal box dimensions for c(2,4)."
+
+fidelity:
+  divergences: >-
+    We take Friedman's three-dimensional container to be a rectangular
+    box with positive real side lengths. Closed cubes placed by independent
+    Euclidean isometries cover it exactly with pairwise disjoint interiors.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+  notes: >-
+    Fengshi Zhan commissioned and maintains the project. Codex agents surveyed
+    prior work, developed the argument, wrote the Lean proofs and drafted
+    the documentation. GPT-6 denotes the model family.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents in separate contexts"]
+  notes: >-
+    Agents including gpt-6.3-astra reviewed the problem interpretation,
+    geometry, counting, construction and Lean formalization. The parity
+    argument arose during review. No independent human review is claimed.
